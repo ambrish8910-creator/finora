@@ -1,4 +1,4 @@
-# Finora v0.2.0
+# Finora v0.3.0
 
 Your money, in focus. Local-first personal finance portfolio application.
 
@@ -6,7 +6,13 @@ Your money, in focus. Local-first personal finance portfolio application.
 
 Use Node.js 22.12+ and npm. Run `npm install`, then `npm run dev`. Open the localhost URL Vite prints. Use `npm test`, `npm run typecheck`, `npm run build`, and `npm audit` to validate changes. `npm run preview` previews the production build.
 
-## What's new
+## What's new in v0.3
+
+- Monthly category budgets with utilization and overspending indicators.
+- Wallet management, opening balances, wallet-linked transactions and independent transfers.
+- Legacy data migration into a default wallet; see `docs/SPRINT-03.md` for acceptance checks and limitations.
+
+## v0.2 features
 
 - Redesigned responsive dashboard and transaction workspace, custom SVG area and donut charts, day selector and spending category selection.
 - Transaction add/edit/delete modal, search, type and category filters, sorting, pagination and notifications.
@@ -15,10 +21,10 @@ Use Node.js 22.12+ and npm. Run `npm install`, then `npm run dev`. Open the loca
 
 Data is stored locally in the current browser origin, is not encrypted or backed up, and can be lost if storage is cleared. Do not enter sensitive financial or account details. The application has no bank connections or payment processing. Demo figures are synthetic. Month comparisons are shown only when a nonzero prior baseline exists.
 
-## Upgrade from v0.1
+## Upgrade from v0.2
 
-Overlay the update ZIP into the existing repository root (not into a new subfolder). Keep `.git` and `package-lock.json`; `npm install` synchronizes the version metadata in the lockfile. Use the same browser and local URL to retain data. See `docs/SPRINT-02.md` for acceptance checks and limitations.
+Overlay the update ZIP into the existing repository root (not into a new subfolder). Keep `.git` and `package-lock.json`; `npm install` synchronizes the version metadata in the lockfile. Use the same browser and local URL to retain data. See `docs/SPRINT-03.md` for acceptance checks and limitations.
 
 ## Architecture
 
-`src/app` houses the shell, route handling and shared state. `src/components` contains reusable presentation components. `src/features` contains dashboard and transaction UI. `src/finance.ts` and `src/analytics.ts` contain testable domain functions. Amounts use integer paise.
+`src/app` houses the shell, route handling and shared state. `src/components` contains reusable presentation components. `src/features` contains dashboard and transaction UI. `src/finance.ts`, `src/analytics.ts` and `src/planning.ts` contain testable domain functions. Amounts use integer paise.

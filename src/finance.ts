@@ -1,5 +1,5 @@
 export type Kind = 'income' | 'expense';
-export type Transaction = { id: string; label: string; category: string; date: string; kind: Kind; paise: number };
+export type Transaction = { id: string; label: string; category: string; date: string; kind: Kind; paise: number; walletId?: string };
 export const categories = ['Salary', 'Freelance', 'Food', 'Transport', 'Shopping', 'Bills', 'Other'] as const;
 export function money(paise: number): string {
   return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(paise / 100);
