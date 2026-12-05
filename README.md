@@ -1,4 +1,4 @@
-# Finora v0.4.0
+# Finora v0.5.0
 
 Your money, in focus. Local-first personal finance portfolio application.
 
@@ -6,7 +6,14 @@ Your money, in focus. Local-first personal finance portfolio application.
 
 Use Node.js 22.12+ and npm. Run `npm install`, then `npm run dev`. Open the localhost URL Vite prints. Use `npm test`, `npm run typecheck`, `npm run build`, and `npm audit` to validate changes. `npm run preview` previews the production build.
 
-## What's new in v0.4
+## What's new in v0.5
+
+- Analytics workspace with month-to-date, last-90-days, year-to-date and custom date ranges, wallet filters and equal-duration preceding-period comparisons.
+- Interactive monthly/yearly income and expense chart, exact values, spending categories and deterministic insights.
+- Transparent illustrative financial health indicator based on recorded savings rate and positive active months; no credit assessment or advice.
+- No new runtime dependencies or storage migration. See `docs/SPRINT-05.md`.
+
+## v0.4 features
 
 - Savings goals, manual dated contributions, progress and monthly target estimates.
 - Monthly and annual subscription tracking, renewal alerts and mark-paid actions that advance the schedule.
@@ -28,10 +35,10 @@ Use Node.js 22.12+ and npm. Run `npm install`, then `npm run dev`. Open the loca
 
 Data is stored locally in the current browser origin, is not encrypted or backed up, and can be lost if storage is cleared. Do not enter sensitive financial or account details. The application has no bank connections or payment processing. Demo figures are synthetic. Month comparisons are shown only when a nonzero prior baseline exists.
 
-## Upgrade from v0.3
+## Upgrade from v0.4
 
-Overlay the update ZIP into the existing repository root (not into a new subfolder). Keep `.git` and `package-lock.json`; `npm install` synchronizes the version metadata in the lockfile. Use the same browser and local URL to retain data. See `docs/SPRINT-04.md` for acceptance checks and limitations.
+Overlay the update ZIP into the existing repository root (not into a new subfolder). Keep `.git` and `package-lock.json`; `npm install` synchronizes the version metadata in the lockfile. Use the same browser and local URL to retain data. See `docs/SPRINT-05.md` for acceptance checks and limitations.
 
 ## Architecture
 
-`src/app` houses the shell, route handling and shared state. `src/components` contains reusable presentation components. `src/features` contains dashboard and transaction UI. `src/finance.ts`, `src/analytics.ts` `src/planning.ts` and `src/recurring.ts` contain testable domain functions. Amounts use integer paise.
+`src/app` houses the shell, route handling and shared state. `src/components` contains reusable presentation components. `src/features` contains dashboard and transaction UI. `src/finance.ts`, `src/analytics.ts` `src/planning.ts` and `src/recurring.ts` and `src/insights.ts` contain testable domain functions. Amounts use integer paise.
