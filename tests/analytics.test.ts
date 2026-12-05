@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {dailyFlow,previousMonth,filterTransactions,percentChange} from '../src/analytics.ts';
+import {demoTransactions,summarize} from '../src/finance.ts';
+const rows=demoTransactions(new Date(2026,11,5));
+test('previous month handles year boundary',()=>{assert.equal(previousMonth('2026-01'),'2025-12');assert.equal(previousMonth('2026-12'),'2026-11');assert.throws(()=>previousMonth('2026-13'));});
+test('daily flow uses integer paise, handles duplicate days, and reconciles totals',()=>{const points=dailyFlow(rows,'2026-12');assert.equal(points.length,31);assert.equal(points.reduce((s,p)=>s+p.income,0),summarize(rows).income);assert.equal(points.reduce((s,p)=>s+p.expense,0),summarize(rows).expense);assert.equal(points[4]?.expense,494800);assert.equal(points[5]?.expense,0);});
+test('daily flow respects leap years and period boundary',()=>{assert.equal(dailyFlow(rows,'2024-02').length,29);assert.equal(dailyFlow(rows,'2025-02').length,28);assert.ok(dailyFlow(rows,'2025-12').every(p=>p.income===0&&p.expense===0));});
+test('filters combine query, type and category without mutation',()=>{const original=rows.map(t=>t.id);assert.equal(filterTransactions(rows,'  FOOD ','expense','Food','highest').length,2);assert.equal(filterTransactions(rows,'food','income','all','newest').length,0);assert.deepEqual(rows.map(t=>t.id),original);});
+test('sorts by amount and date',()=>{assert.equal(filterTransactions(rows,'','all','all','highest')[0]?.label,'Monthly salary');assert.equal(filterTransactions(rows,'','all','all','lowest')[0]?.label,'Internet plan');assert.equal(filterTransactions(rows,'','all','all','oldest')[0]?.date,'2026-12-01');});
+test('percentage change avoids division by zero',()=>{assert.equal(percentChange(200,100),100);assert.equal(percentChange(0,100),-100);assert.equal(percentChange(1,0),null);});

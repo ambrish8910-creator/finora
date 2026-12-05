@@ -1,20 +1,24 @@
-# Finora
+# Finora v0.2.0
 
 Your money, in focus. Local-first personal finance portfolio application.
 
 ## Run locally
 
-Use Node.js 22.12+ (22 LTS recommended) and npm. In this directory:
+Use Node.js 22.12+ and npm. Run `npm install`, then `npm run dev`. Open the localhost URL Vite prints. Use `npm test`, `npm run typecheck`, `npm run build`, and `npm audit` to validate changes. `npm run preview` previews the production build.
 
-```bash
-npm install
-npm run dev
-```
+## What's new
 
-Open the localhost URL Vite prints (normally http://localhost:5173). Run `npm test` for domain tests, `npm run typecheck` for TypeScript and `npm run build` for the production bundle. `npm run preview` previews the built bundle.
+- Redesigned responsive dashboard and transaction workspace, custom SVG area and donut charts, day selector and spending category selection.
+- Transaction add/edit/delete modal, search, type and category filters, sorting, pagination and notifications.
+- Hash-based navigation with browser back/forward, persisted appearance and original `finora.transactions.v1` storage compatibility.
+- Modular React components and a shared Context store; no new runtime dependencies.
 
-The initial version includes demo data, an overview, transaction management, monthly filtering, simple charts and theme switching. It is not linked to banks. Browser data is local and can be lost if storage is cleared. Do not enter sensitive account details. Theme preference is not persisted yet. See `docs/PRODUCT.md` for release scope.
+Data is stored locally in the current browser origin, is not encrypted or backed up, and can be lost if storage is cleared. Do not enter sensitive financial or account details. The application has no bank connections or payment processing. Demo figures are synthetic. Month comparisons are shown only when a nonzero prior baseline exists.
 
-## Validation status at handoff
+## Upgrade from v0.1
 
-Domain tests and standalone domain TypeScript checking were run in the authoring environment. Dependency installation was blocked by registry connectivity, so full React typechecking, Vite build and browser testing remain pending. No lockfile has been generated yet; commit the generated package-lock.json after installation and review. No deployment or git commit has been performed.
+Overlay the update ZIP into the existing repository root (not into a new subfolder). Keep `.git` and `package-lock.json`; `npm install` synchronizes the version metadata in the lockfile. Use the same browser and local URL to retain data. See `docs/SPRINT-02.md` for acceptance checks and limitations.
+
+## Architecture
+
+`src/app` houses the shell, route handling and shared state. `src/components` contains reusable presentation components. `src/features` contains dashboard and transaction UI. `src/finance.ts` and `src/analytics.ts` contain testable domain functions. Amounts use integer paise.
