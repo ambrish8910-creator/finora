@@ -1,10 +1,19 @@
-# Finora v0.7.0
+# Finora v0.8.0
 
 Your money, in focus. Local-first personal finance portfolio application.
 
 ## Run locally
 
 Use Node.js 22.12+ and npm. Run `npm install`, then `npm run dev`. Open the localhost URL Vite prints. Use `npm test`, `npm run typecheck`, `npm run build`, and `npm audit` to validate changes. `npm run preview` previews the production build.
+
+## What's new in v0.8
+
+- Synchronous validated ledger writes, stale-tab checks and a single editing tab when Web Locks are available. Failed writes do not pretend to have saved.
+- Responsive layout and focus improvements, recovery boundary and offline connection notice.
+- Installable PWA manifest and production-only, content-versioned static app-shell caching. Offline support requires a successful initial online visit and a supported browser. Financial records stay in LocalStorage, not the service worker cache.
+- Playwright regression suite (Chromium, Firefox and WebKit). Run `npm install`, `npm run build`, `npx playwright install chromium firefox webkit`, then `npm run test:e2e`. These browsers use isolated test contexts and do not access your normal browser records.
+- `npm run preview` normally uses port 4173; this is a separate storage origin from the Vite development port 5173. Use synthetic records for release checks, or explicitly transfer a backup if needed.
+- No financial storage schema changes. Playwright is a development-only dependency. See `docs/SPRINT-08.md` for validation gates, test steps and limitations.
 
 ## What's new in v0.7
 
