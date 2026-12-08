@@ -1,0 +1,22 @@
+# Sprint 07 — Settings and Data Management
+
+Base: v0.6.0. Version: v0.7.0. No new runtime dependencies or ledger schema changes.
+
+## Features and boundaries
+- Settings: light/dark/system appearance, INR display, counts of all six financial collections and approximate UTF-8 size of the serialized ledger (not browser quota). Theme is separate from financial records. System follows the browser-reported device preference live and persists the chosen mode; existing light/dark choices are preserved. The sidebar shortcut explicitly selects the opposite effective light/dark theme, leaving system mode.
+- CSV transaction export and import preview. Use the six template columns `date,kind,label,category,amount,walletId` in order. Dates use YYYY-MM-DD, kind uses income/expense, amount is positive rupees with at most two decimals, and walletId must identify an existing wallet. Supports quoted CSV, commas, quotes, newlines and a UTF-8 BOM. Up to 10,000 records and 2 MiB per import. Formula-sensitive fields are escaped with an apostrophe and decoded on import. CSV does not include wallets, transfers, budgets, goals or subscriptions. Exact matching rows are skipped, even if intentionally identical; use manual entry or JSON for such records. New IDs are generated during preview. No partial imports on invalid rows.
+- JSON backup contains all six financial collections and a format/version wrapper; valid unwrapped v3/v4 ledgers can also be restored. 16 MiB file limit; actual localStorage quota can be smaller. Backups are unencrypted plain text. Restore and reset replace the ledger only after validation and confirmation. Direct writes must succeed before in-memory replacement. Unreadable stored data is preserved until explicit restore/reset; raw original data can be exported for recovery. No automatic synchronization or conflict resolution across tabs; use one tab for edits/imports/restores.
+- Workspace reset retains one default wallet; synthetic demo reload creates the original demo transactions. Both require typing RESET and a browser confirmation. Export a backup before destructive actions.
+- Global command palette: Ctrl/Cmd+K or Search button, pages and transaction search, edit matched transaction or add new, Up/Down (wrapping), Tab/Enter/Esc. Native modal dialog; search shows at most eight matching transactions.
+
+## Acceptance checks
+1. Before changing records, download JSON backup. Verify counts and preserve a copy outside the browser. Use synthetic data or a disposable browser profile for destructive tests.
+2. Export CSV, reimport it, and verify all matching rows are skipped. Download the CSV template for an existing wallet, change the sample description and date to a unique transaction, import, preview, confirm, check exact amount/wallet and refresh. Repeat to verify duplicate detection. Cancel a preview; counts remain unchanged.
+3. Try an invalid date, amount, wallet ID, malformed quoting, and wrong headers. The entire import must be rejected without changing the ledger. Try importing a row with commas and quotes and a formula-like description. Check the escaped CSV output and round trip.
+4. Make a backup including transactions, wallets, transfers, budgets, savings goals and subscriptions. Change a record, restore the earlier backup, confirm replacement, compare all six collections and refresh. Cancel a restore, then try invalid JSON or a broken wallet reference; existing data must remain intact.
+5. Test reset with wrong confirmation text, cancel the native confirmation, then clear and reload demo data in the disposable workspace. Verify one default wallet and correct counts after refresh. Restore the original backup before continuing.
+6. Check Ctrl/Cmd+K, Search button, navigation, transaction edit and new transaction, Esc, keyboard focus, light/dark/system appearance, live device theme changes, preference persistence, all six collection counts and mobile widths. Verify the existing nine modules after restoring data.
+7. Run npm run test (60 tests), npm run typecheck, npm run build, npm audit, git diff --check and git diff --cached --check before committing.
+
+## Verification boundary
+Domain tests and strict domain type checking are run in the authoring environment. Full React/Vite production build and browser interactions require the installed dependencies and local verification. Responsive CSS is implemented but not visually verified. This is a local portfolio demonstration, not a bank-connected or encrypted financial product.

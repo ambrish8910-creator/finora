@@ -1,4 +1,4 @@
-# Finora v0.6.0
+# Finora v0.7.0
 
 Your money, in focus. Local-first personal finance portfolio application.
 
@@ -6,7 +6,14 @@ Your money, in focus. Local-first personal finance portfolio application.
 
 Use Node.js 22.12+ and npm. Run `npm install`, then `npm run dev`. Open the localhost URL Vite prints. Use `npm test`, `npm run typecheck`, `npm run build`, and `npm audit` to validate changes. `npm run preview` previews the production build.
 
-## What's new in v0.6
+## What's new in v0.7
+
+- Settings workspace with CSV transaction export, import preview, template and exact duplicate detection.
+- Full JSON financial-ledger backup and validated replacement; explicit confirmation for restore, reset and synthetic demo reload.
+- Theme preferences, estimated ledger size, searchable navigation and transaction editing via Ctrl/Cmd+K.
+- No new runtime dependencies or storage schema changes. See `docs/SPRINT-07.md`.
+
+## v0.6 features
 
 - Financial calendar with Monday-first monthly navigation, event filters, selected-day details and a monthly agenda.
 - Recorded income, expenses and transfers, subscription renewal schedules and goal deadlines appear separately; projected renewals are explicitly labeled and do not affect balances.
@@ -40,12 +47,12 @@ Use Node.js 22.12+ and npm. Run `npm install`, then `npm run dev`. Open the loca
 - Hash-based navigation with browser back/forward, persisted appearance and original `finora.transactions.v1` storage compatibility.
 - Modular React components and a shared Context store; no new runtime dependencies.
 
-Data is stored locally in the current browser origin, is not encrypted or backed up, and can be lost if storage is cleared. Do not enter sensitive financial or account details. The application has no bank connections or payment processing. Demo figures are synthetic. Month comparisons are shown only when a nonzero prior baseline exists.
+Data is stored locally in the current browser origin, is not encrypted or automatically backed up, and can be lost if storage is cleared. Do not enter sensitive financial or account details. The application has no bank connections or payment processing. Demo figures are synthetic. Month comparisons are shown only when a nonzero prior baseline exists.
 
-## Upgrade from v0.5
+## Upgrade from v0.6
 
-Overlay the update ZIP into the existing repository root (not into a new subfolder). Keep `.git` and `package-lock.json`; `npm install` synchronizes the version metadata in the lockfile. Use the same browser and local URL to retain data. See `docs/SPRINT-06.md` for acceptance checks and limitations.
+Overlay the update ZIP into the existing repository root (not into a new subfolder). Keep `.git` and `package-lock.json`; `npm install` synchronizes the version metadata in the lockfile. Use the same browser and local URL to retain data. See `docs/SPRINT-07.md` for acceptance checks and limitations.
 
 ## Architecture
 
-`src/app` houses the shell, route handling and shared state. `src/components` contains reusable presentation components. `src/features` contains dashboard and transaction UI. `src/finance.ts`, `src/analytics.ts` `src/planning.ts` and `src/recurring.ts` and `src/insights.ts` and `src/forecast.ts` contain testable domain functions. Amounts use integer paise.
+`src/app` houses the shell, route handling and shared state. `src/components` contains reusable presentation components. `src/features` contains dashboard and transaction UI. `src/finance.ts`, `src/analytics.ts` `src/planning.ts` and `src/recurring.ts` and `src/insights.ts` and `src/forecast.ts` and `src/data.ts` contain testable domain functions. Amounts use integer paise.
