@@ -1,67 +1,82 @@
-# Finora v0.8.0
+# Finora — Your money, in focus.
 
-Your money, in focus. Local-first personal finance portfolio application.
+A local-first personal finance portfolio application built with React, TypeScript and Vite. Track everyday finances in INR without an account, bank connection or backend.
 
-## Run locally
+## Features
 
-Use Node.js 22.12+ and npm. Run `npm install`, then `npm run dev`. Open the localhost URL Vite prints. Use `npm test`, `npm run typecheck`, `npm run build`, and `npm audit` to validate changes. `npm run preview` previews the production build.
+| Workspace | Capabilities |
+|---|---|
+| Overview | Income, expenses, net recorded balance and interactive charts |
+| Transactions | Create, edit, delete, search, filter and sort |
+| Budgets | Monthly category limits and overspending indicators |
+| Wallets | Opening balances, wallet-linked records and transfers |
+| Savings goals | Manual contributions, progress and target estimates |
+| Subscriptions | Monthly/yearly renewal tracking and reminders |
+| Analytics | Date and wallet filters, trends and deterministic insights |
+| Calendar | Recorded activity, renewal schedules and goal deadlines |
+| Simulator | Temporary 1–36 month cash-flow scenarios |
+| Settings | Themes, CSV import/export, JSON backup/restore and reset |
 
-## What's new in v0.8
+Includes keyboard navigation, Ctrl/Cmd+K search, responsive layouts and an installable offline app shell.
 
-- Synchronous validated ledger writes, stale-tab checks and a single editing tab when Web Locks are available. Failed writes do not pretend to have saved.
-- Responsive layout and focus improvements, recovery boundary and offline connection notice.
-- Installable PWA manifest and production-only, content-versioned static app-shell caching. Offline support requires a successful initial online visit and a supported browser. Financial records stay in LocalStorage, not the service worker cache.
-- Playwright regression suite (Chromium, Firefox and WebKit). Run `npm install`, `npm run build`, `npx playwright install chromium firefox webkit`, then `npm run test:e2e`. These browsers use isolated test contexts and do not access your normal browser records.
-- `npm run preview` normally uses port 4173; this is a separate storage origin from the Vite development port 5173. Use synthetic records for release checks, or explicitly transfer a backup if needed.
-- No financial storage schema changes. Playwright is a development-only dependency. See `docs/SPRINT-08.md` for validation gates, test steps and limitations.
+## Getting started
 
-## What's new in v0.7
+Requires Node.js 22.12 or later (Node 22 recommended) and npm.
 
-- Settings workspace with CSV transaction export, import preview, template and exact duplicate detection.
-- Full JSON financial-ledger backup and validated replacement; explicit confirmation for restore, reset and synthetic demo reload.
-- Theme preferences, estimated ledger size, searchable navigation and transaction editing via Ctrl/Cmd+K.
-- No new runtime dependencies or storage schema changes. See `docs/SPRINT-07.md`.
+```sh
+npm ci
+npm run dev
+```
 
-## v0.6 features
+Open the URL printed by Vite. For a production preview:
 
-- Financial calendar with Monday-first monthly navigation, event filters, selected-day details and a monthly agenda.
-- Recorded income, expenses and transfers, subscription renewal schedules and goal deadlines appear separately; projected renewals are explicitly labeled and do not affect balances.
-- What-if simulator with editable monthly cash flow, starting savings, income/expense changes, 1–36 month projections, chart inspection and exact data table.
-- No new runtime dependencies or storage schema changes; scenarios are temporary. See `docs/SPRINT-06.md`.
+```sh
+npm run build
+npm run preview
+```
 
-## v0.5 features
+## Quality checks
 
-- Analytics workspace with month-to-date, last-90-days, year-to-date and custom date ranges, wallet filters and equal-duration preceding-period comparisons.
-- Interactive monthly/yearly income and expense chart, exact values, spending categories and deterministic insights.
-- Transparent illustrative financial health indicator based on recorded savings rate and positive active months; no credit assessment or advice.
-- No new runtime dependencies or storage migration. See `docs/SPRINT-05.md`.
+```sh
+npm test
+npm run typecheck
+npm run build
+npm audit
+npx playwright install chromium firefox webkit
+npm run test:e2e
+```
 
-## v0.4 features
+Stop any existing preview server before E2E testing. The suite starts its own server on port 4173. Offline tests are currently Chromium-only.
 
-- Savings goals, manual dated contributions, progress and monthly target estimates.
-- Monthly and annual subscription tracking, renewal alerts and mark-paid actions that advance the schedule.
-- Dashboard previews of active goals and upcoming or overdue renewals.
-- Goals and subscriptions are tracking-only: no balance adjustments, automatic payments or generated expenses. Record actual expenses in Transactions. See `docs/SPRINT-04.md`.
+### v0.8.0 baseline (local validation, December 8, 2026)
 
-## v0.3 features
+69 unit tests and 19 executed E2E tests passed; two offline tests intentionally skipped. 36 manual functional checks passed. Local Lighthouse performance: desktop 100, mobile 93; accessibility and best practices 100 on the initial reports; SEO 91. Mobile total blocking time was 300 ms, above the 200 ms target. These are local results, not production guarantees.
 
-- Monthly category budgets with utilization and overspending indicators.
-- Wallet management, opening balances, wallet-linked transactions and independent transfers.
-- Legacy data migration into a default wallet; see `docs/SPRINT-03.md` for acceptance checks and limitations.
+## Architecture and deployment
 
-## v0.2 features
+See [architecture](docs/ARCHITECTURE.md), [privacy](docs/PRIVACY.md), [deployment checklist](docs/DEPLOYMENT.md) and [product scope](docs/PRODUCT.md). The static build is in `dist/`, including the generated service worker. GitHub Actions configuration runs checks on pushes and pull requests.
 
-- Redesigned responsive dashboard and transaction workspace, custom SVG area and donut charts, day selector and spending category selection.
-- Transaction add/edit/delete modal, search, type and category filters, sorting, pagination and notifications.
-- Hash-based navigation with browser back/forward, persisted appearance and original `finora.transactions.v1` storage compatibility.
-- Modular React components and a shared Context store; no new runtime dependencies.
+## Screenshots
 
-Data is stored locally in the current browser origin, is not encrypted or automatically backed up, and can be lost if storage is cleared. Do not enter sensitive financial or account details. The application has no bank connections or payment processing. Demo figures are synthetic. Month comparisons are shown only when a nonzero prior baseline exists.
+The screenshots below show the application in its local production preview and installed desktop PWA. The live deployment link will be added after deployment.
 
-## Upgrade from v0.6
+![Finora dashboard in dark mode](docs/screenshots/dashboard-dark.png)
 
-Overlay the update ZIP into the existing repository root (not into a new subfolder). Keep `.git` and `package-lock.json`; `npm install` synchronizes the version metadata in the lockfile. Use the same browser and local URL to retain data. See `docs/SPRINT-07.md` for acceptance checks and limitations.
+| Workspace | Screenshot |
+|---|---|
+| Overview | [Light mode](docs/screenshots/dashboard-light.png) · [Dark mode](docs/screenshots/dashboard-dark.png) |
+| Transactions | [Transaction history](docs/screenshots/transactions.png) |
+| Budgets | [Budget planner](docs/screenshots/budgets.png) |
+| Savings goals | [Goal management](docs/screenshots/savings-goals.png) |
+| Analytics | [Reporting controls](docs/screenshots/analytics.png) |
+| Calendar | [Desktop](docs/screenshots/calendar.png) · [Simulated mobile viewport](docs/screenshots/mobile-calendar.png) |
+| Simulator | [Cash-flow projection](docs/screenshots/simulator.png) |
+| Installed PWA | [Standalone desktop window](docs/screenshots/pwa.png) |
 
-## Architecture
+## Data and limitations
 
-`src/app` houses the shell, route handling and shared state. `src/components` contains reusable presentation components. `src/features` contains dashboard and transaction UI. `src/finance.ts`, `src/analytics.ts` `src/planning.ts` and `src/recurring.ts` and `src/insights.ts` and `src/forecast.ts` and `src/data.ts` contain testable domain functions. Amounts use integer paise.
+Financial records are stored in unencrypted browser LocalStorage, scoped to the browser profile and origin. Export regular JSON backups. Clearing browser data can remove records. There is no account, cloud sync, payment processing or bank connection. Offline use requires an initial successful online load. Goals and subscription reminders do not move money automatically. Insights and projections are illustrative, not financial advice. Use synthetic data in public demonstrations.
+
+## License
+
+Finora is released under the [MIT License](LICENSE). Copyright (c) 2026 Ambrish M.
